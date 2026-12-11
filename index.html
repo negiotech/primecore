@@ -1,0 +1,1498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIMECORE | Premium Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+/* ================= GLOBAL ================= */
+:root{
+    --primary:#6655E8;
+    --primary-light:#F0EDFF;
+    --background:#F6F7FC;
+    --white:#FFFFFF;
+    --text:#20243A;
+    --muted:#9297A9;
+    --border:#EAECF3;
+    --green:#18B982;
+    --red:#EB6477;
+    --shadow:0 5px 25px rgba(25,30,60,.04);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--background);
+    color:var(--text);
+    font-size:13px;
+}
+
+button,input,select{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.dashboard{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    width:255px;
+    background:#fff;
+    border-right:1px solid var(--border);
+    padding:26px 18px;
+    display:flex;
+    flex-direction:column;
+    flex-shrink:0;
+    transition:.3s;
+    z-index:100;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:0 10px;
+    margin-bottom:43px;
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.brand-icon{
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    color:white;
+    font-size:19px;
+    background:linear-gradient(135deg,#927FFF,#6555E8);
+    box-shadow:0 5px 15px #6655E844;
+}
+
+.brand span span{
+    color:var(--primary);
+}
+
+.menu-label{
+    font-size:10px;
+    font-weight:700;
+    color:#A1A5B5;
+    letter-spacing:1.5px;
+    padding:0 12px;
+    margin-bottom:13px;
+}
+
+.navigation{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-bottom:32px;
+}
+
+.nav-link{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    height:45px;
+    padding:0 13px;
+    border-radius:9px;
+    color:#777D91;
+    font-size:12px;
+    font-weight:500;
+    transition:.2s;
+}
+
+.nav-link i{
+    width:19px;
+    text-align:center;
+    font-size:15px;
+}
+
+.nav-link:hover{
+    background:#F2F0FF;
+    color:var(--primary);
+}
+
+.nav-link.active{
+    background:var(--primary);
+    color:white;
+    box-shadow:0 5px 15px #6655E833;
+}
+
+.notification-count{
+    margin-left:auto;
+    background:#F0EDFF;
+    color:var(--primary);
+    padding:4px 8px;
+    border-radius:20px;
+    font-size:10px;
+}
+
+.sidebar-bottom{
+    margin-top:auto;
+}
+
+.upgrade-card{
+    padding:17px 14px;
+    border:1px solid #E9E3FF;
+    background:linear-gradient(145deg,#F5F2FF,#F0EEFF);
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+.upgrade-card .crown{
+    color:#E5A83D;
+    font-size:21px;
+    margin-bottom:12px;
+}
+
+.upgrade-card h4{
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.upgrade-card p{
+    color:#85869C;
+    font-size:10px;
+    line-height:1.7;
+    margin-bottom:13px;
+}
+
+.upgrade-card button{
+    background:var(--primary);
+    color:white;
+    border:none;
+    width:100%;
+    padding:10px;
+    border-radius:7px;
+    font-size:11px;
+    font-weight:600;
+}
+
+.logout{
+    color:#E66B7B;
+}
+
+/* ================= MAIN ================= */
+
+.main-content{
+    flex:1;
+    min-width:0;
+}
+
+.topbar{
+    min-height:82px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 32px;
+    gap:20px;
+}
+
+.top-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.top-left h2{
+    font-size:17px;
+    margin-bottom:5px;
+}
+
+.top-left p{
+    color:var(--muted);
+    font-size:10px;
+}
+
+.menu-toggle{
+    display:none;
+    border:0;
+    background:none;
+    color:var(--text);
+    font-size:20px;
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.search-box{
+    height:39px;
+    width:225px;
+    background:#F7F8FC;
+    border:1px solid var(--border);
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:0 12px;
+    color:var(--muted);
+}
+
+.search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:11px;
+    color:var(--text);
+}
+
+.icon-btn{
+    width:38px;
+    height:38px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:white;
+    color:#777D91;
+    position:relative;
+    font-size:14px;
+}
+
+.notification-btn span{
+    position:absolute;
+    width:7px;
+    height:7px;
+    background:#EE6477;
+    top:7px;
+    right:7px;
+    border-radius:50%;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-left:5px;
+}
+
+.profile img{
+    width:37px;
+    height:37px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.profile h4{
+    font-size:11px;
+    margin-bottom:4px;
+}
+
+.profile p{
+    color:var(--muted);
+    font-size:9px;
+}
+
+.profile i{
+    color:var(--muted);
+    font-size:10px;
+    margin-left:4px;
+}
+
+/* ================= CONTENT ================= */
+
+.content{
+    max-width:1700px;
+    margin:auto;
+    padding:30px 32px;
+}
+
+.welcome-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.welcome-row h1{
+    font-size:23px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.welcome-row h1 span{
+    color:#E6AB48;
+}
+
+.welcome-row p{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.primary-btn{
+    background:var(--primary);
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:12px 17px;
+    font-size:11px;
+    font-weight:600;
+    box-shadow:0 5px 15px #6655E833;
+    transition:.2s;
+}
+
+.primary-btn:hover{
+    background:#5342D1;
+    transform:translateY(-2px);
+}
+
+.primary-btn i{
+    margin-right:7px;
+}
+
+/* ================= STAT CARDS ================= */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:17px;
+    margin-bottom:22px;
+}
+
+.stat-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    box-shadow:var(--shadow);
+    transition:.25s;
+}
+
+.stat-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px #20243A12;
+}
+
+.stat-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.stat-icon{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    font-size:17px;
+}
+
+.purple{background:#F0EDFF;color:#7966F5}
+.blue{background:#EAF3FF;color:#4B96E8}
+.green{background:#E6F8F0;color:#18B982}
+.orange{background:#FFF3E5;color:#E9A04B}
+
+.trend{
+    padding:5px 7px;
+    border-radius:5px;
+    font-size:9px;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.positive{background:#E8F8F1;color:#18A978}
+.negative{background:#FFF0F1;color:#E65D70}
+
+.stat-card>p{
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:9px;
+}
+
+.stat-card h2{
+    font-size:24px;
+    margin-bottom:9px;
+    letter-spacing:-.7px;
+}
+
+.stat-card small{
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* ================= PANELS ================= */
+
+.panel{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:21px;
+    min-width:0;
+    box-shadow:var(--shadow);
+}
+
+.panel-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+}
+
+.panel-header h3{
+    font-size:14px;
+    margin-bottom:7px;
+}
+
+.panel-header p{
+    font-size:10px;
+    color:var(--muted);
+}
+
+.panel-header select{
+    border:1px solid var(--border);
+    background:#F8F9FC;
+    border-radius:6px;
+    padding:8px;
+    font-size:10px;
+    color:var(--text);
+    outline:none;
+}
+
+/* ================= REVENUE CHART ================= */
+
+.charts-grid{
+    display:grid;
+    grid-template-columns:1.8fr 1fr;
+    gap:19px;
+    margin-bottom:22px;
+}
+
+.revenue-total{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:21px;
+}
+
+.revenue-total h2{
+    font-size:25px;
+}
+
+.chart-area{
+    height:235px;
+    display:flex;
+    gap:12px;
+    margin-top:17px;
+}
+
+.y-labels{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:9px;
+    padding-bottom:25px;
+}
+
+.chart{
+    flex:1;
+    min-width:0;
+    position:relative;
+}
+
+.chart-grid-lines{
+    position:absolute;
+    inset:0 0 25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.chart-grid-lines span{
+    border-top:1px dashed var(--border);
+}
+
+.chart-svg{
+    position:absolute;
+    inset:0 0 25px;
+    width:100%;
+    height:calc(100% - 25px);
+    overflow:visible;
+}
+
+.x-labels{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:9px;
+}
+
+/* ================= TRAFFIC CHART ================= */
+
+.donut-wrap{
+    display:grid;
+    place-items:center;
+    padding:23px 0;
+}
+
+.donut{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    background:conic-gradient(
+        #7966F5 0% 42%,
+        #4D9BEB 42% 70%,
+        #20B981 70% 88%,
+        #EFA34D 88% 100%
+    );
+    display:grid;
+    place-items:center;
+    position:relative;
+}
+
+.donut:before{
+    content:"";
+    position:absolute;
+    width:122px;
+    height:122px;
+    border-radius:50%;
+    background:white;
+}
+
+.donut-center{
+    position:relative;
+    text-align:center;
+}
+
+.donut-center h2{
+    font-size:24px;
+    margin-bottom:5px;
+}
+
+.donut-center span{
+    font-size:10px;
+    color:var(--muted);
+}
+
+.traffic-list{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.traffic-list>div{
+    display:flex;
+    align-items:center;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.traffic-list b{
+    margin-left:auto;
+    color:var(--text);
+    font-size:11px;
+}
+
+.dot{
+    width:9px;
+    height:9px;
+    border-radius:3px;
+    margin-right:9px;
+}
+
+.purple-dot{background:#7966F5}
+.blue-dot{background:#4D9BEB}
+.green-dot{background:#20B981}
+.orange-dot{background:#EFA34D}
+
+/* ================= TABLE ================= */
+
+.bottom-grid{
+    display:grid;
+    grid-template-columns:1.8fr 1fr;
+    gap:19px;
+    margin-bottom:24px;
+}
+
+.table-wrap{
+    width:100%;
+    overflow-x:auto;
+    margin-top:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    text-align:left;
+    white-space:nowrap;
+}
+
+th{
+    color:var(--muted);
+    font-size:9px;
+    font-weight:600;
+    padding:12px 9px;
+    border-bottom:1px solid var(--border);
+}
+
+td{
+    font-size:10px;
+    padding:13px 9px;
+    border-bottom:1px solid var(--border);
+    color:var(--muted);
+}
+
+tbody tr:last-child td{
+    border-bottom:none;
+}
+
+.customer{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--text);
+    font-weight:600;
+}
+
+.customer img{
+    width:28px;
+    height:28px;
+    border-radius:50%;
+}
+
+.amount{
+    color:var(--text);
+    font-weight:700;
+}
+
+.status{
+    padding:5px 8px;
+    border-radius:5px;
+    font-size:9px;
+    font-weight:600;
+}
+
+.completed{background:#E8F8F1;color:#18A978}
+.pending{background:#FFF5E5;color:#D79535}
+.cancelled{background:#FFF0F1;color:#E65D70}
+
+.text-btn{
+    border:0;
+    background:none;
+    color:var(--primary);
+    font-size:10px;
+    font-weight:600;
+}
+
+/* ================= ACTIVITY ================= */
+
+.activity-list{
+    margin-top:22px;
+}
+
+.activity-item{
+    display:flex;
+    gap:12px;
+    padding-bottom:18px;
+    margin-bottom:17px;
+    border-bottom:1px solid var(--border);
+}
+
+.activity-item:last-child{
+    border-bottom:none;
+    margin:0;
+}
+
+.activity-icon{
+    width:35px;
+    height:35px;
+    min-width:35px;
+    display:grid;
+    place-items:center;
+    border-radius:9px;
+}
+
+.activity-item h4{
+    font-size:10px;
+    margin-bottom:5px;
+}
+
+.activity-item p{
+    font-size:9px;
+    color:var(--muted);
+    margin-bottom:5px;
+}
+
+.activity-item small{
+    font-size:9px;
+    color:#A7AABC;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:15px 0 5px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+footer strong{color:var(--text)}
+footer span{color:#EE6475}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    background:#22243A;
+    color:white;
+    padding:14px 20px;
+    border-radius:9px;
+    box-shadow:0 8px 30px #0002;
+    opacity:0;
+    transform:translateY(15px);
+    transition:.3s;
+    pointer-events:none;
+    z-index:200;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1150px){
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .content{padding:25px 22px}
+    .topbar{padding:15px 22px}
+}
+
+@media(max-width:850px){
+    .sidebar{
+        position:fixed;
+        left:-270px;
+        top:0;
+        bottom:0;
+        overflow-y:auto;
+    }
+
+    .sidebar.open{left:0}
+    .menu-toggle{display:block}
+    .charts-grid,.bottom-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+    .topbar{
+        padding:14px;
+        flex-wrap:wrap;
+    }
+
+    .top-actions{
+        width:100%;
+        gap:8px;
+    }
+
+    .search-box{
+        flex:1;
+        min-width:0;
+    }
+
+    .profile{margin-left:auto}
+    .profile i{display:none}
+    .profile p{font-size:9px}
+
+    .content{padding:20px 13px}
+
+    .welcome-row{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .welcome-row h1{font-size:19px}
+
+    .stats-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+
+    .stat-card{padding:14px}
+    .stat-card h2{font-size:19px}
+    .stat-icon{width:35px;height:35px}
+
+    .panel{padding:15px}
+    .chart-area{height:210px}
+
+    footer{
+        flex-direction:column;
+        line-height:1.8;
+    }
+}
+
+@media(max-width:370px){
+    .stats-grid{grid-template-columns:1fr}
+    .top-left h2{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-cube"></i></div>
+        <span>PRIME<span>CORE</span></span>
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <nav class="navigation">
+        <a href="#" class="nav-link active" data-page="Dashboard">
+            <i class="fa-solid fa-chart-pie"></i> Dashboard
+        </a>
+
+        <a href="#" class="nav-link" data-page="Analytics">
+            <i class="fa-solid fa-chart-line"></i> Analytics
+        </a>
+
+        <a href="#" class="nav-link" data-page="Customers">
+            <i class="fa-solid fa-users"></i> Customers
+        </a>
+
+        <a href="#" class="nav-link" data-page="Products">
+            <i class="fa-solid fa-box"></i> Products
+        </a>
+
+        <a href="#" class="nav-link" data-page="Orders">
+            <i class="fa-solid fa-cart-shopping"></i> Orders
+        </a>
+
+        <a href="#" class="nav-link" data-page="Messages">
+            <i class="fa-regular fa-message"></i> Messages
+            <span class="notification-count">4</span>
+        </a>
+    </nav>
+
+    <div class="menu-label">GENERAL</div>
+
+    <nav class="navigation">
+        <a href="#" class="nav-link" data-page="Settings">
+            <i class="fa-solid fa-gear"></i> Settings
+        </a>
+
+        <a href="#" class="nav-link" data-page="Help Center">
+            <i class="fa-regular fa-circle-question"></i> Help Center
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="upgrade-card">
+            <div class="crown"><i class="fa-solid fa-crown"></i></div>
+            <h4>Upgrade to Pro</h4>
+            <p>Unlock advanced features and powerful business insights.</p>
+            <button id="upgradeBtn">Explore Plans <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <a href="#" class="nav-link logout" id="logoutBtn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </a>
+
+    </div>
+</aside>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div class="top-left">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+                <h2 id="pageTitle">Dashboard Overview</h2>
+                <p>Welcome back! Here's what's happening today.</p>
+            </div>
+        </div>
+
+        <div class="top-actions">
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search anything...">
+            </div>
+
+            <button class="icon-btn" id="notificationBtn" title="Notifications">
+                <i class="fa-regular fa-bell"></i>
+                <span></span>
+            </button>
+
+            <div class="profile">
+                <img src="https://i.pravatar.cc/100?img=12" alt="Admin">
+                <div>
+                    <h4>Ronak Negi</h4>
+                    <p>Administrator</p>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- DASHBOARD CONTENT -->
+
+    <section class="content">
+
+        <div class="welcome-row">
+            <div>
+                <h1>Good Morning, Ronak <span>✦</span></h1>
+                <p>Track your business performance and manage everything in one place.</p>
+            </div>
+
+            <button class="primary-btn" id="reportBtn">
+                <i class="fa-solid fa-download"></i> Download Report
+            </button>
+        </div>
+
+        <!-- STATISTICS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <span class="trend positive">↑ 12.8%</span>
+                </div>
+                <p>Total Revenue</p>
+                <h2>$48,295.00</h2>
+                <small>Compared to last month</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <span class="trend positive">↑ 8.4%</span>
+                </div>
+                <p>Total Orders</p>
+                <h2>2,458</h2>
+                <small>Compared to last month</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <span class="trend positive">↑ 15.2%</span>
+                </div>
+                <p>Total Customers</p>
+                <h2>12,840</h2>
+                <small>Compared to last month</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <span class="trend negative">↓ 2.4%</span>
+                </div>
+                <p>Conversion Rate</p>
+                <h2>3.64%</h2>
+                <small>Compared to last month</small>
+            </div>
+
+        </div>
+
+        <!-- CHARTS -->
+
+        <div class="charts-grid">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Revenue Overview</h3>
+                        <p>Monitor your business revenue</p>
+                    </div>
+
+                    <select id="chartFilter">
+                        <option value="monthly">Last 7 Months</option>
+                        <option value="weekly">Last 7 Weeks</option>
+                    </select>
+                </div>
+
+                <div class="revenue-total">
+                    <h2>$48,295.00</h2>
+                    <span class="trend positive">+12.8%</span>
+                </div>
+
+                <div class="chart-area">
+
+                    <div class="y-labels">
+                        <span>$50k</span>
+                        <span>$40k</span>
+                        <span>$30k</span>
+                        <span>$20k</span>
+                        <span>$10k</span>
+                        <span>$0</span>
+                    </div>
+
+                    <div class="chart">
+
+                        <div class="chart-grid-lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <svg viewBox="0 0 700 240" preserveAspectRatio="none" class="chart-svg">
+
+                            <defs>
+                                <linearGradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+                                    <stop offset="0%" stop-color="#7966F5" stop-opacity=".3"/>
+                                    <stop offset="100%" stop-color="#7966F5" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+
+                            <path id="areaPath"
+                                d="M0 180 L100 145 L200 160 L300 95 L400 115 L500 65 L600 85 L700 25 L700 240 L0 240 Z"
+                                fill="url(#areaGradient)"/>
+
+                            <path id="linePath"
+                                d="M0 180 L100 145 L200 160 L300 95 L400 115 L500 65 L600 85 L700 25"
+                                fill="none"
+                                stroke="#7966F5"
+                                stroke-width="4"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+
+                            <circle cx="700" cy="25" r="6" fill="#7966F5" stroke="white" stroke-width="3"/>
+
+                        </svg>
+
+                        <div class="x-labels" id="chartLabels">
+                            <span>Jun</span>
+                            <span>Jul</span>
+                            <span>Aug</span>
+                            <span>Sep</span>
+                            <span>Oct</span>
+                            <span>Nov</span>
+                            <span>Dec</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRAFFIC SOURCES -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Traffic Sources</h3>
+                        <p>Where your visitors come from</p>
+                    </div>
+                    <button class="icon-btn">•••</button>
+                </div>
+
+                <div class="donut-wrap">
+                    <div class="donut">
+                        <div class="donut-center">
+                            <h2>24.8K</h2>
+                            <span>Total Visitors</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="traffic-list">
+                    <div><span class="dot purple-dot"></span>Direct <b>42%</b></div>
+                    <div><span class="dot blue-dot"></span>Social Media <b>28%</b></div>
+                    <div><span class="dot green-dot"></span>Search Engine <b>18%</b></div>
+                    <div><span class="dot orange-dot"></span>Referral <b>12%</b></div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BOTTOM SECTION -->
+
+        <div class="bottom-grid">
+
+            <!-- TRANSACTIONS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Recent Transactions</h3>
+                        <p>Latest business transactions</p>
+                    </div>
+
+                    <button class="text-btn" id="viewAllBtn">
+                        View All <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+
+                    <table id="transactionTable">
+
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td><div class="customer"><img src="https://i.pravatar.cc/80?img=11">Alex Morgan</div></td>
+                                <td>Premium Plan</td>
+                                <td>Dec 11, 2026</td>
+                                <td class="amount">$249.00</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><div class="customer"><img src="https://i.pravatar.cc/80?img=5">Sarah Wilson</div></td>
+                                <td>Pro Package</td>
+                                <td>Dec 10, 2026</td>
+                                <td class="amount">$129.00</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><div class="customer"><img src="https://i.pravatar.cc/80?img=8">James Smith</div></td>
+                                <td>Basic Plan</td>
+                                <td>Dec 09, 2026</td>
+                                <td class="amount">$79.00</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><div class="customer"><img src="https://i.pravatar.cc/80?img=9">Emily Davis</div></td>
+                                <td>Premium Plan</td>
+                                <td>Dec 08, 2026</td>
+                                <td class="amount">$249.00</td>
+                                <td><span class="status cancelled">Cancelled</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><div class="customer"><img src="https://i.pravatar.cc/80?img=13">Daniel Brown</div></td>
+                                <td>Pro Package</td>
+                                <td>Dec 07, 2026</td>
+                                <td class="amount">$129.00</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+            <!-- RECENT ACTIVITY -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Recent Activity</h3>
+                        <p>Latest updates</p>
+                    </div>
+                    <button class="icon-btn">•••</button>
+                </div>
+
+                <div class="activity-list">
+
+                    <div class="activity-item">
+                        <div class="activity-icon green">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div>
+                            <h4>New order received</h4>
+                            <p>Order #PC-2048 confirmed</p>
+                            <small>10 minutes ago</small>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon blue">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <div>
+                            <h4>New customer joined</h4>
+                            <p>Alex Morgan registered</p>
+                            <small>35 minutes ago</small>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon purple">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <h4>Payment received</h4>
+                            <p>Payment of $249 received</p>
+                            <small>1 hour ago</small>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon orange">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+                        <div>
+                            <h4>Product updated</h4>
+                            <p>Premium plan updated</p>
+                            <small>3 hours ago</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer>
+            <p>© 2026 <strong>PRIMECORE</strong>. All rights reserved.</p>
+            <p>Designed with <span>♥</span> for better business.</p>
+        </footer>
+
+    </section>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+// TOAST MESSAGE
+const toast = document.getElementById("toast");
+
+function showToast(message){
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(()=>{
+        toast.classList.remove("show");
+    },2500);
+}
+
+// MOBILE SIDEBAR
+const sidebar = document.getElementById("sidebar");
+
+document.getElementById("menuToggle").addEventListener("click",()=>{
+    sidebar.classList.toggle("open");
+});
+
+// SIDEBAR NAVIGATION
+document.querySelectorAll(".nav-link[data-page]").forEach(link=>{
+
+    link.addEventListener("click",function(e){
+
+        e.preventDefault();
+
+        document.querySelectorAll(".nav-link[data-page]").forEach(item=>{
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        const page = this.dataset.page;
+
+        document.getElementById("pageTitle").textContent =
+            page === "Dashboard" ? "Dashboard Overview" : page;
+
+        if(page !== "Dashboard"){
+            showToast(page + " section selected");
+        }
+
+        if(window.innerWidth <= 850){
+            sidebar.classList.remove("open");
+        }
+
+    });
+
+});
+
+// SEARCH TRANSACTIONS
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input",function(){
+
+    const searchValue = this.value.toLowerCase();
+
+    document.querySelectorAll("#transactionTable tbody tr").forEach(row=>{
+
+        const rowText = row.textContent.toLowerCase();
+
+        row.style.display = rowText.includes(searchValue) ? "" : "none";
+
+    });
+
+});
+
+// CHART DATA
+const chartData = {
+
+    monthly:{
+        line:"M0 180 L100 145 L200 160 L300 95 L400 115 L500 65 L600 85 L700 25",
+        area:"M0 180 L100 145 L200 160 L300 95 L400 115 L500 65 L600 85 L700 25 L700 240 L0 240 Z",
+        labels:["Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+    },
+
+    weekly:{
+        line:"M0 150 L100 125 L200 90 L300 135 L400 70 L500 100 L600 45 L700 20",
+        area:"M0 150 L100 125 L200 90 L300 135 L400 70 L500 100 L600 45 L700 20 L700 240 L0 240 Z",
+        labels:["Week 1","Week 2","Week 3","Week 4","Week 5","Week 6","Week 7"]
+    }
+
+};
+
+// UPDATE CHART
+document.getElementById("chartFilter").addEventListener("change",function(){
+
+    const selected = chartData[this.value];
+
+    document.getElementById("linePath").setAttribute("d",selected.line);
+
+    document.getElementById("areaPath").setAttribute("d",selected.area);
+
+    document.getElementById("chartLabels").innerHTML =
+        selected.labels.map(label=>`<span>${label}</span>`).join("");
+
+    showToast("Revenue chart updated!");
+
+});
+
+// DOWNLOAD CSV REPORT
+document.getElementById("reportBtn").addEventListener("click",()=>{
+
+    const rows = document.querySelectorAll("#transactionTable tr");
+
+    const csv = Array.from(rows).map(row=>{
+
+        return Array.from(row.querySelectorAll("th,td"))
+            .map(cell=>'"'+cell.innerText.replace(/"/g,'""')+'"')
+            .join(",");
+
+    }).join("\n");
+
+    const blob = new Blob([csv],{
+        type:"text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "PRIMECORE-Report.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+    showToast("Report downloaded successfully!");
+
+});
+
+// VIEW ALL
+document.getElementById("viewAllBtn").addEventListener("click",()=>{
+
+    searchInput.value="";
+
+    document.querySelectorAll("#transactionTable tbody tr").forEach(row=>{
+        row.style.display="";
+    });
+
+    showToast("All available transactions displayed!");
+
+});
+
+// NOTIFICATIONS
+document.getElementById("notificationBtn").addEventListener("click",()=>{
+    showToast("You have 4 new notifications!");
+});
+
+// UPGRADE
+document.getElementById("upgradeBtn").addEventListener("click",()=>{
+    showToast("Premium plans coming soon!");
+});
+
+// LOGOUT
+document.getElementById("logoutBtn").addEventListener("click",e=>{
+
+    e.preventDefault();
+
+    showToast("Authentication is required for logout.");
+
+});
+
+// INITIALIZATION
+console.log("PRIMECORE Dashboard Loaded Successfully!");
+
+</script>
+
+</body>
+</html>
